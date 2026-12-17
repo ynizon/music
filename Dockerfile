@@ -58,5 +58,8 @@ RUN mkdir -p storage/app storage/framework/cache storage/framework/sessions \
 
 VOLUME /data
 
+# Watchtower on the NAS redeploys the container when a new image is published
+LABEL com.centurylinklabs.watchtower.enable="true"
+
 ENTRYPOINT ["app-entrypoint"]
 CMD ["apache2-foreground"]
